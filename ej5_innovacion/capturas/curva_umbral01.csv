@@ -1,0 +1,22 @@
+"export-plot data (NetLogo 7.0.4)"
+"difusion_innovacion.nlogox"
+"12/02/2026 08:53:59:915 -0400"
+
+"MODEL SETTINGS"
+"umbral-influencia","probabilidad-publicidad"
+"0.1","0.01"
+
+"""Curva de adopcion"""
+"x min","x max","y min","y max","autoplot?","current pen","legend open?","number of pens"
+"0","50","0","100","true","""adoptantes""","false","1"
+
+"pen name","pen down?","mode","interval","color","x"
+"""adoptantes""","true","0","1","55","4"
+
+"""adoptantes"""
+"x","y","color","pen down?"
+"0","5","55","true"
+"1","46","55","true"
+"2","92","55","true"
+"3","99.5","55","true"
+"4","100","55","true"

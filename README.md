@@ -48,4 +48,3 @@ Las respuestas a las preguntas de cada ejercicio están al final de su script de
 pip install pandas matplotlib
 python ej1_schelling/analisis_schelling.py
 ```
-"# tp3-abs-netlogo" 

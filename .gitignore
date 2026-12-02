@@ -1,0 +1,7 @@
+*.msi
+*.err
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.claude/
+TRABAJO PRACTICO ABS 2_2026.pdf

@@ -52,15 +52,29 @@ end
     <button x="15" y="15" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="90" display="setup">setup</button>
     <button x="120" y="15" height="40" disableUntilTicks="true" forever="true" kind="Observer" width="90" display="go">go</button>
     <slider x="15" step="1" y="65" max="100" width="220" display="probabilidad_propagacion" height="50" min="0" direction="Horizontal" default="55.0" variable="probabilidad_propagacion" units="%"></slider>
-    <chooser x="15" y="120" height="60" variable="foco" current="0" width="225" display="foco"><choice type="string" value="fila izquierda"></choice><choice type="string" value="patch central"></choice></chooser>
-    <switch x="15" y="185" height="40" on="false" variable="cortafuegos?" width="110" display="cortafuegos?"></switch>
-    <slider x="15" step="1" y="230" max="50" width="220" display="%_huecos" height="50" min="0" direction="Horizontal" default="0.0" variable="%_huecos" units="%"></slider>
+    <chooser x="15" y="120" height="60" variable="foco" current="1" width="225" display="foco">
+      <choice type="string" value="fila izquierda"></choice>
+      <choice type="string" value="patch central"></choice>
+    </chooser>
+    <switch x="15" y="185" height="40" on="true" variable="cortafuegos?" width="110" display="cortafuegos?"></switch>
+    <slider x="15" step="1" y="230" max="50" width="220" display="%_huecos" height="50" min="0" direction="Horizontal" default="42.0" variable="%_huecos" units="%"></slider>
     <monitor x="15" precision="0" y="290" height="60" fontSize="11" width="105" display="quemados">quemados</monitor>
     <monitor x="130" precision="1" y="290" height="60" fontSize="11" width="110" display="% quemado">porcentaje_quemado</monitor>
     <monitor x="15" precision="0" y="355" height="60" fontSize="11" width="225" display="cruzo el bosque?">cruzo?</monitor>
-    <plot x="15" autoPlotX="true" yMax="1000.0" autoPlotY="true" yAxis="patches" y="425" xMin="0.0" height="200" legend="true" xMax="100.0" yMin="0.0" width="225" xAxis="ticks" display="Patches quemados"><setup></setup><update></update><pen interval="1.0" mode="0" display="quemados" color="-16777216" legend="true"><setup></setup><update>plot quemados</update></pen><pen interval="1.0" mode="0" display="en llamas" color="-2674135" legend="true"><setup></setup><update>plot count patches with [pcolor = red]</update></pen></plot>
+    <plot x="15" autoPlotX="true" yMax="1000.0" autoPlotY="true" yAxis="patches" y="425" xMin="0.0" height="200" legend="true" xMax="100.0" yMin="0.0" width="225" xAxis="ticks" display="Patches quemados">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="quemados" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot quemados</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="en llamas" color="-2674135" legend="true">
+        <setup></setup>
+        <update>plot count patches with [pcolor = red]</update>
+      </pen>
+    </plot>
   </widgets>
-  <info><![CDATA[## QUE ES
+  <info>## QUE ES
 
 Propagacion de un incendio en un bosque (teoria de percolacion). No usa tortugas, solo patches.
 
@@ -75,7 +89,7 @@ Con el switch cortafuegos? se ponen dos franjas en x = -17 y x = 17 que nunca se
 ## EXPERIMENTO
 
 "barrido_probabilidad": probabilidad de 30 a 80 de 2 en 2, 20 repeticiones, foco en la fila izquierda.
-]]></info>
+</info>
   <turtleShapes>
     <shape name="default" rotatable="true" editableColorIndex="0">
       <polygon color="-1920102913" filled="true" marked="true">
@@ -794,7 +808,54 @@ Con el switch cortafuegos? se ponen dos franjas en x = -17 y x = 17 que nunca se
   </linkShapes>
   <previewCommands>setup repeat 50 [ go ]</previewCommands>
   <experiments>
-    <experiment name="barrido_probabilidad" repetitions="20" sequentialRunOrder="true" runMetricsEveryStep="false"><setup>setup</setup><go>go</go><metrics><metric>porcentaje_quemado</metric><metric>cruzo?</metric><metric>ticks</metric></metrics><constants><steppedValueSet variable="probabilidad_propagacion" first="30" step="2" last="80"></steppedValueSet><enumeratedValueSet variable="foco"><value value='"fila izquierda"'></value></enumeratedValueSet><enumeratedValueSet variable="cortafuegos?"><value value="false"></value></enumeratedValueSet><enumeratedValueSet variable="%_huecos"><value value="0"></value></enumeratedValueSet></constants></experiment>
-    <experiment name="cortafuegos" repetitions="20" sequentialRunOrder="true" runMetricsEveryStep="false"><setup>setup</setup><go>go</go><metrics><metric>porcentaje_quemado</metric><metric>cruzo?</metric><metric>ticks</metric></metrics><constants><enumeratedValueSet variable="probabilidad_propagacion"><value value="60"></value><value value="70"></value><value value="80"></value></enumeratedValueSet><enumeratedValueSet variable="foco"><value value='"fila izquierda"'></value></enumeratedValueSet><enumeratedValueSet variable="cortafuegos?"><value value="false"></value><value value="true"></value></enumeratedValueSet><enumeratedValueSet variable="%_huecos"><value value="0"></value><value value="10"></value><value value="30"></value></enumeratedValueSet></constants></experiment>
+    <experiment name="barrido_probabilidad" repetitions="20" sequentialRunOrder="true" runMetricsEveryStep="false">
+      <setup>setup</setup>
+      <go>go</go>
+      <metrics>
+        <metric>porcentaje_quemado</metric>
+        <metric>cruzo?</metric>
+        <metric>ticks</metric>
+      </metrics>
+      <constants>
+        <steppedValueSet variable="probabilidad_propagacion" first="30" step="2" last="80"></steppedValueSet>
+        <enumeratedValueSet variable="foco">
+          <value value="&quot;fila izquierda&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="cortafuegos?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="%_huecos">
+          <value value="0"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+    <experiment name="cortafuegos" repetitions="20" sequentialRunOrder="true" runMetricsEveryStep="false">
+      <setup>setup</setup>
+      <go>go</go>
+      <metrics>
+        <metric>porcentaje_quemado</metric>
+        <metric>cruzo?</metric>
+        <metric>ticks</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="probabilidad_propagacion">
+          <value value="60"></value>
+          <value value="70"></value>
+          <value value="80"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="foco">
+          <value value="&quot;fila izquierda&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="cortafuegos?">
+          <value value="false"></value>
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="%_huecos">
+          <value value="0"></value>
+          <value value="10"></value>
+          <value value="30"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
   </experiments>
 </model>
